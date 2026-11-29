@@ -147,7 +147,7 @@ scripts/
   verify-styles.mjs        数据结构校验
   verify-prose.mjs         提示词一致性校验
   verify-ui.cjs            浏览器断言
-  migrate-2.0.mjs          一次性数据迁移（1.x → tokens/layout/prose）
+  migrate-1.1.mjs          一次性数据迁移（1.x → tokens/layout/prose）
 ```
 
 ## 维护文档

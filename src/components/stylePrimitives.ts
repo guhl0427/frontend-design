@@ -1,5 +1,5 @@
 import type { CSSProperties } from 'react';
-import type { ButtonVariant, CardVariant, PreviewConfig, StylePalette } from '@/types';
+import type { ButtonVariant, CardVariant, StyleTokens, StylePalette } from '@/types';
 
 /*
   风格变体原语：按钮与面板的「外观」只在这里定义一次。
@@ -16,7 +16,7 @@ const RADIUS_PINNED_CARD_VARIANTS: ReadonlySet<CardVariant> = new Set(['pixel', 
 const RADIUS_PINNED_BUTTON_VARIANTS: ReadonlySet<ButtonVariant> = new Set(['pixel', 'riso']);
 
 /** 该配置的圆角是否真的由 `cfg.radius` 驱动（决定定制器的「布局实验度」能否缩放圆角） */
-export function usesConfigRadius(cfg: Pick<PreviewConfig, 'cardVariant' | 'buttonVariant'>): boolean {
+export function usesConfigRadius(cfg: Pick<StyleTokens, 'cardVariant' | 'buttonVariant'>): boolean {
   return !RADIUS_PINNED_CARD_VARIANTS.has(cfg.cardVariant) && !RADIUS_PINNED_BUTTON_VARIANTS.has(cfg.buttonVariant);
 }
 
@@ -156,7 +156,7 @@ export function styleSecondaryButton(
 }
 
 /** 面板 / 卡片外观（按变体分派）；不含内边距、尺寸与伸缩，供调用方按场景组合 */
-export function stylePanel(variant: CardVariant, cfg: PreviewConfig): CSSProperties {
+export function stylePanel(variant: CardVariant, cfg: StyleTokens): CSSProperties {
   const p = cfg.palette;
   switch (variant) {
     case 'flat':

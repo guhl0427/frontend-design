@@ -16,7 +16,7 @@ export interface RenderContext {
   mode: RenderMode;
   /** 原始圆角（可多值） */
   radius: string;
-  /** 0px 统一按 1px 渲染（保留边框可见性，与 1.x 一致） */
+  /** 0px 统一按 1px 渲染（保留边框可见性，与 1.0 一致） */
   borderWidth: string;
   headingStyle: CSSProperties;
   primary: CSSProperties;

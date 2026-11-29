@@ -77,7 +77,7 @@ for (const s of STYLES) {
     if (!/^\d(\.\d+)?$/.test(ty[key] ?? '')) errors.push(`${tag}: type.${key} 不是数值（${ty[key]}）`);
   }
 
-  // backgroundImage（1.x 从未校验过）
+  // backgroundImage（1.0 从未校验过）
   if (s.tokens.backgroundImage !== undefined) {
     const bg = s.tokens.backgroundImage;
     if (!BG_FUNCTIONS.some((fn) => bg.startsWith(fn))) {

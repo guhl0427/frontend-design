@@ -43,7 +43,7 @@ export default function SpecPage({ spec, ctx, mode }: ArchetypeProps): JSX.Eleme
         </div>
         <div style={{ fontSize: '10px', lineHeight: 1.7, color: p.textMuted, textAlign: 'right' }}>
           <div>DOC / SG-{spec.id.slice(0, 6).toUpperCase()}</div>
-          <div>REV 2.0 — 2026.11</div>
+          <div>REV 1.1 — 2026.11</div>
         </div>
       </Section>
 

@@ -1,8 +1,8 @@
 /**
- * 2.0 数据迁移：把 1.x 的 styles.ts 拆成 tokens + layout + prose，
+ * 1.1 数据迁移：把 1.0 的 styles.ts 拆成 tokens + layout + prose，
  * 并生成新的 src/data/styles.ts（提示词在运行时由 tokens + prose 生成）。
  *
- * 运行：node scripts/migrate-2.0.mjs
+ * 运行：node scripts/migrate-1.1.mjs
  * 幂等保护：检测到首条已有 prompt 字段即终止（说明已迁移过）。
  */
 import { build } from 'esbuild';
@@ -298,7 +298,7 @@ export const CATEGORIES: StyleCategory[] = [${CATEGORIES.map(lit).join(', ')}];
  * 35 条风格的规格数据。
  * tokens 是视觉唯一真相，layout 决定版式原型，prose 是手写语义；
  * prompt 由 finalizeSpec 在模块初始化时生成，不再手写。
- * 本文件由 scripts/migrate-2.0.mjs 从 1.x 数据机械迁移而成，改动请直接编辑条目。
+ * 本文件由 scripts/migrate-1.1.mjs 从 1.0 数据机械迁移而成，改动请直接编辑条目。
  */
 export const SPECS: StyleSpec[] = [
 ${entries.join('\n')}
@@ -313,7 +313,7 @@ fs.writeFileSync(path.join(root, 'src/data/styles.ts'), outFile);
 fs.writeFileSync(path.join(migrationDir, 'dropped-lines.json'), JSON.stringify(droppedAll, null, 2) + '\n');
 
 const lines = [
-  '# 2.0 数据迁移报告',
+  '# 1.1 数据迁移报告',
   '',
   `- 条目数：${specs.length}`,
   `- 生成文件：\`src/data/styles.ts\`（勿手改结构，改条目内容可以）`,

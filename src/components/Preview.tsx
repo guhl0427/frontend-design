@@ -1,11 +1,11 @@
 import type { CSSProperties, JSX } from 'react';
-import type { PreviewConfig, StyleItem } from '@/types';
+import type { StyleTokens, StyleItem } from '@/types';
 import { stylePanel, stylePrimaryButton, styleSecondaryButton } from './stylePrimitives';
 
 interface PreviewProps {
   item: StyleItem;
   /** 定制器传入的覆盖配置；缺省时使用该风格自带的预览配置 */
-  preview?: PreviewConfig;
+  preview?: StyleTokens;
   /** 定制器按信息密度推导的容器内边距 */
   padding?: string;
   /** 是否使用不对称的迷你卡片错位（由布局实验度推导） */

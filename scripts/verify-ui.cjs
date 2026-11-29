@@ -150,7 +150,7 @@ async function main() {
       styleId: root && root.getAttribute('data-style-id'),
       h1: document.querySelector('h1') ? document.querySelector('h1').textContent.trim() : null,
       showcaseInFrame: !!document.querySelector('[data-showcase-frame] [data-showcase]'),
-      /* 2.0：样张由原型决定段落数，包豪斯属于 poster，应为 4 段 */
+      /* 1.1：样张由原型决定段落数，包豪斯属于 poster，应为 4 段 */
       layout: showcase ? showcase.getAttribute('data-showcase-layout') : null,
       sections: showcase ? showcase.querySelectorAll(':scope > [data-showcase-section]').length : 0,
       sectionKinds: showcase

@@ -54,7 +54,7 @@ export type CardVariant =
   | 'liquid'
   | 'riso';
 
-/* ------------------------------ 2.0 数据模型 ------------------------------ */
+/* ------------------------------ 1.1 数据模型 ------------------------------ */
 
 /** 版式原型：决定页面的段落顺序与构图，不随条目变化 */
 export type ArchetypeId =
@@ -155,9 +155,6 @@ export interface StyleTokens {
   spacing: StyleSpacing;
   type: StyleTypeTokens;
 }
-
-/** 1.x 兼容别名：旧代码里的 PreviewConfig 即 tokens */
-export type PreviewConfig = StyleTokens;
 
 /** 版式参数：同一原型内靠这些参数与 tokens 拉开差异 */
 export interface StyleLayout {

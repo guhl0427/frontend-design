@@ -8,7 +8,7 @@ export const CATEGORIES: StyleCategory[] = ["现代", "极简", "复古", "工�
  * 35 条风格的规格数据。
  * tokens 是视觉唯一真相，layout 决定版式原型，prose 是手写语义；
  * prompt 由 finalizeSpec 在模块初始化时生成，不再手写。
- * 本文件由 scripts/migrate-2.0.mjs 从 1.x 数据机械迁移而成，改动请直接编辑条目。
+ * 本文件由 scripts/migrate-1.1.mjs 从 1.0 数据机械迁移而成，改动请直接编辑条目。
  */
 export const SPECS: StyleSpec[] = [
   {

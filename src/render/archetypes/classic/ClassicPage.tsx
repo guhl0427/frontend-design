@@ -20,7 +20,7 @@ function glyphStyle(kind: (typeof GLYPHS)[number], p: StylePalette, radius: stri
 
 /**
  * classic：通用 SaaS / 企业官网版式。
- * 逐行复刻 1.x 的 StyleShowcase，保证 2.0 迁移期详情页视觉零变化。
+ * 逐行复刻 1.0 的 StyleShowcase，保证 1.1 迁移期详情页视觉零变化。
  */
 export default function ClassicPage({ spec, ctx, mode }: ArchetypeProps): JSX.Element {
   const cfg = ctx.tokens;

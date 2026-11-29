@@ -1,7 +1,7 @@
 {
   "name": "style-gallery",
   "private": true,
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "35 种前端视觉风格的结构化设计规格书：七段式提示词 + 纯 CSS 实时预览",
   "keywords": [
     "design-system",

@@ -1,4 +1,4 @@
-/** classic 原型的固定文案：与 1.x 的 StyleShowcase 逐字一致 */
+/** classic 原型的固定文案：与 1.0 的 StyleShowcase 逐字一致 */
 export const NAV_LINKS = ['产品', '方案', '定价', '文档'];
 
 export const HERO_CHECKS = ['纯 CSS 渲染', '无位图', '提示词可复制'];

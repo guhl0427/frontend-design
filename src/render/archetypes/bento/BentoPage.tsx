@@ -7,7 +7,7 @@ const BARS = [42, 68, 54, 82, 61, 94, 70];
 const TILES = [
   { span: 4, title: '本周活跃', value: '24,806', note: '+18.2%', bars: true },
   { span: 2, title: '首屏', value: '12ms', note: 'P95' },
-  { span: 2, title: '版本', value: '2.0.0', note: 'stable' },
+  { span: 2, title: '版本', value: '1.1.0', note: 'stable' },
   { span: 4, title: '组件覆盖', value: '42 / 42', note: '全部对齐令牌' },
 ];
 

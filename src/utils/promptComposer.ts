@@ -1,4 +1,4 @@
-import type { CustomizeOptions, PreviewConfig, StyleItem } from '@/types';
+import type { CustomizeOptions, StyleTokens, StyleItem } from '@/types';
 import { usesConfigRadius } from '@/components/stylePrimitives';
 
 /** 定制器默认值：居中档位 + 空品牌占位，等于「原样使用该风格」 */
@@ -195,7 +195,7 @@ export function composePrompt(
 /* --------------------------------- 预览联动（可视化） --------------------------------- */
 
 export interface DerivedPreview {
-  config: PreviewConfig;
+  config: StyleTokens;
   /** 预览容器内边距（由信息密度推导） */
   padding: string;
   /** 是否使用不对称的迷你卡片错位（由布局实验度推导） */
@@ -241,7 +241,7 @@ function paddingByDensity(density: number): string {
  */
 export function derivePreview(item: StyleItem, options: CustomizeOptions): DerivedPreview {
   const { tuning, brand } = options;
-  const config: PreviewConfig = {
+  const config: StyleTokens = {
     ...item.tokens,
     palette: { ...item.tokens.palette },
     // 形状自锁的变体（像素 / 手绘 / 孔版）不认 cfg.radius，缩放它只会让提示词声称一个预览里不存在的值
