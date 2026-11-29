@@ -1,7 +1,7 @@
 import type { JSX } from 'react';
 import type { StyleItem } from '@/types';
 import { useCopy } from '@/hooks/useCopy';
-import Preview from './Preview';
+import LazyThumb from '@/render/thumbnails/LazyThumb';
 
 interface StyleCardProps {
   item: StyleItem;
@@ -61,7 +61,7 @@ export default function StyleCard({
           className="block w-full cursor-pointer border border-line/70 text-left transition-colors hover:border-brand"
           aria-label={`查看「${item.nameZh}」详情页`}
         >
-          <Preview item={item} />
+          <LazyThumb spec={item} />
         </button>
       </div>
 

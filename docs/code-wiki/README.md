@@ -5,7 +5,7 @@
 - **基线版本**：`main` @ `586e68c`（feat(styles): 风格扩充至 35 条并新增 3 组预览变体）
 - **文档校核时间**：2026-11-13
 - **当前状态**：`node scripts/verify-styles.mjs` 零错误零警告；`npm run build` 通过（36 modules）；`verify:ui` 54 项全绿（含 9 项 dark/light 主题断言）
-- **内容规模**：35 条风格 / 9 个分类 / 10 种按钮变体 / 11 种卡片变体 / 27 个字体族
+- **内容规模**：35 条风格 / 9 个分类 / 9 种版式原型 / 10 种按钮变体 / 11 种卡片变体 / 27 个字体族
 
 ---
 
@@ -76,7 +76,7 @@
 | --- | --- | --- |
 | 风格（Style） | 一条完整的风格条目，含预览配置与提示词 | `StyleItem`，`src/types.ts` |
 | 预览（Preview） | 用该风格自身规则渲染的迷你落地页 hero，纯 CSS、无位图 | `src/components/Preview.tsx` |
-| 展示区（Showcase） | 详情页展示框内的整页样张：导航 / 主视觉 / 数据条 / 特性卡 / CTA / 页脚 | `src/components/StyleShowcase.tsx` |
+| 展示区（Showcase） | 详情页展示框内的整页样张，版式由 `layout.archetype` 决定 | `src/render/StylePage.tsx` + 9 个原型 |
 | 详情页（Detail page） | 由卡片封面进入的页面级视图，非模态；承载展示框、完整提示词与规格 | `src/components/StyleDetailPage.tsx` |
 | 提示词（Prompt） | 七段结构化纯文本，Markdown 风格但非严格 Markdown | `StyleItem.prompt` |
 | 段落（Section） | 提示词中以 `#` / `##` 开头的章节 | `PromptSection`，`src/utils/promptSections.ts` |

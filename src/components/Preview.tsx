@@ -22,7 +22,7 @@ const MINI_CARD_LAYOUT: CSSProperties = { padding: '8px 10px', minWidth: 0, flex
  * 预览为纯装饰性内容，对辅助技术隐藏（交互入口由外层按钮的 aria-label 承载）。
  */
 export default function Preview({ item, preview, padding, asymmetric = false }: PreviewProps): JSX.Element {
-  const cfg = preview ?? item.preview;
+  const cfg = preview ?? item.tokens;
   const p = cfg.palette;
   const radius = cfg.radius;
   const borderWidth = cfg.borderWidth === '0px' ? '1px' : cfg.borderWidth;

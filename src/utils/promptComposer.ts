@@ -121,12 +121,12 @@ function isSectionDisabled(title: string, options: CustomizeOptions): boolean {
  */
 function describeDerivedOverrides(item: StyleItem, derived: DerivedPreview): string[] {
   const lines: string[] = [];
-  if (derived.config.radius !== item.preview.radius) {
-    lines.push(`- 圆角：${derived.config.radius}（覆盖前文的 ${item.preview.radius}，与预览一致）`);
+  if (derived.config.radius !== item.tokens.radius) {
+    lines.push(`- 圆角：${derived.config.radius}（覆盖前文的 ${item.tokens.radius}，与预览一致）`);
   }
-  if (derived.config.titleLetterSpacing !== item.preview.titleLetterSpacing) {
+  if (derived.config.titleLetterSpacing !== item.tokens.titleLetterSpacing) {
     lines.push(
-      `- 标题字距：${derived.config.titleLetterSpacing}（覆盖前文的 ${item.preview.titleLetterSpacing}）`,
+      `- 标题字距：${derived.config.titleLetterSpacing}（覆盖前文的 ${item.tokens.titleLetterSpacing}）`,
     );
   }
   if (derived.asymmetric) {
@@ -242,11 +242,11 @@ function paddingByDensity(density: number): string {
 export function derivePreview(item: StyleItem, options: CustomizeOptions): DerivedPreview {
   const { tuning, brand } = options;
   const config: PreviewConfig = {
-    ...item.preview,
-    palette: { ...item.preview.palette },
+    ...item.tokens,
+    palette: { ...item.tokens.palette },
     // 形状自锁的变体（像素 / 手绘 / 孔版）不认 cfg.radius，缩放它只会让提示词声称一个预览里不存在的值
-    radius: usesConfigRadius(item.preview) ? scaleRadius(item.preview.radius, tuning.variance) : item.preview.radius,
-    titleLetterSpacing: tuning.variance >= 8 ? '-0.03em' : item.preview.titleLetterSpacing,
+    radius: usesConfigRadius(item.tokens) ? scaleRadius(item.tokens.radius, tuning.variance) : item.tokens.radius,
+    titleLetterSpacing: tuning.variance >= 8 ? '-0.03em' : item.tokens.titleLetterSpacing,
   };
 
   if (brand.accentColor.trim() !== '') {

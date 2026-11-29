@@ -150,8 +150,14 @@ async function main() {
       styleId: root && root.getAttribute('data-style-id'),
       h1: document.querySelector('h1') ? document.querySelector('h1').textContent.trim() : null,
       showcaseInFrame: !!document.querySelector('[data-showcase-frame] [data-showcase]'),
-      /* 展示区骨架固定 6 段：导航 / 主视觉 / 数据条 / 特性卡片 / 行动号召 / 页脚 */
-      showcaseBlocks: showcase ? showcase.children.length : 0,
+      /* 2.0：样张由原型决定段落数，包豪斯属于 poster，应为 4 段 */
+      layout: showcase ? showcase.getAttribute('data-showcase-layout') : null,
+      sections: showcase ? showcase.querySelectorAll(':scope > [data-showcase-section]').length : 0,
+      sectionKinds: showcase
+        ? Array.from(showcase.querySelectorAll(':scope > [data-showcase-section]')).map((n) =>
+            n.getAttribute('data-showcase-section'),
+          )
+        : [],
       dialogs: document.querySelectorAll('[role=dialog]').length,
     };
   });
@@ -160,7 +166,9 @@ async function main() {
     deep.styleId === 'bauhaus' &&
       (deep.h1 || '').includes('包豪斯') &&
       deep.showcaseInFrame &&
-      deep.showcaseBlocks === 6 &&
+      deep.layout === 'poster' &&
+      deep.sections >= 3 &&
+      deep.sections <= 6 &&
       deep.dialogs === 0,
     JSON.stringify(deep),
   );
@@ -178,6 +186,8 @@ async function main() {
       /* 框内样张与详情页属于同一款风格：用数据属性核对，不依赖页面上的解释性文案 */
       detailId: root ? root.getAttribute('data-style-id') : null,
       showcaseStyle: showcase ? showcase.getAttribute('data-showcase-style') : null,
+      /* 样张内部不许出现标题标签：否则详情页会出现第二个 h1 */
+      showcaseH1: showcase ? showcase.querySelectorAll('h1').length : -1,
     };
   });
   check(
@@ -186,7 +196,8 @@ async function main() {
       structure.h1Count === 1 &&
       structure.frameBorder === '1px' &&
       structure.detailId !== null &&
-      structure.showcaseStyle === structure.detailId,
+      structure.showcaseStyle === structure.detailId &&
+      structure.showcaseH1 === 0,
     JSON.stringify(structure),
   );
 
@@ -197,18 +208,22 @@ async function main() {
   });
   check('W2 半透明色块有棋盘格底衬', swatchBacked, `conic 底衬=${swatchBacked}`);
 
-  /* --------------------- F2a 单风格下载（拦截 blob/anchor） --------------------- */
-  await page.evaluate(() => {
-    window.__dl = [];
-    const origCreate = URL.createObjectURL.bind(URL);
-    URL.createObjectURL = (blob) => {
-      window.__blob = blob;
-      return origCreate(blob);
-    };
-    HTMLAnchorElement.prototype.click = function () {
-      window.__dl.push(this.download);
-    };
-  });
+  /** 拦截下载：记录 anchor.download 并保留最后一个 Blob（goto 之后必须重新安装） */
+  const installDownloadSpy = () =>
+    page.evaluate(() => {
+      window.__dl = [];
+      window.__blob = null;
+      const origCreate = URL.createObjectURL.bind(URL);
+      URL.createObjectURL = (blob) => {
+        window.__blob = blob;
+        return origCreate(blob);
+      };
+      HTMLAnchorElement.prototype.click = function () {
+        window.__dl.push(this.download);
+      };
+    });
+
+  await installDownloadSpy();
   await page.getByRole('button', { name: /下载 \.md/ }).click();
   await page.waitForTimeout(300);
   const single = await page.evaluate(async () => {
@@ -298,48 +313,99 @@ async function main() {
   );
   check('D1 封面 / 详情页 / 展示区三者一一对应', samples.length === 3 && allPaired, JSON.stringify(pairs));
 
-  /* --------------------- D2 各详情页结构统一（骨架签名一致） --------------------- */
-  const readSignature = () =>
+  /* -------- D2 外壳结构一致；同原型段落结构一致 / 跨原型结构不同 -------- */
+  const readChromeSig = () =>
     page.evaluate(() => {
       const root = document.querySelector('[data-style-detail]');
+      const showcase = root.querySelector('[data-showcase]');
       const sig = (selector) => root.querySelectorAll(selector).length;
+      /* 样张内部的 figure / 标题由原型决定，不算外壳结构 */
+      const outside = (selector) =>
+        Array.from(root.querySelectorAll(selector)).filter((el) => !showcase.contains(el)).length;
       return {
         h1: sig('h1'),
         h2: sig('h2'),
-        figure: sig('figure'),
+        figure: outside('figure'),
         frame: sig('[data-showcase-frame]'),
-        showcaseBlocks: document.querySelector('[data-showcase]').children.length,
         asideSections: sig('aside section'),
         swatches: sig('[data-swatch]'),
         specs: sig('dl > div'),
-        neighborNav: sig('nav[aria-label="相邻风格"] button'),
+        neighborNav: sig('nav[aria-label="相邻风格"] button') >= 1 ? 1 : 0,
         promptH3: sig('.prompt-body h3'),
         promptH4: sig('.prompt-body h4'),
       };
     });
 
-  await page.locator('article button[data-cover-id]').nth(0).click();
-  await page.waitForTimeout(450);
-  const sigA = await readSignature();
-  await page.keyboard.press('Escape');
-  await page.waitForTimeout(450);
-  await page.locator('article button[data-cover-id]').nth(2).click();
-  await page.waitForTimeout(450);
-  const sigB = await readSignature();
-  await page.keyboard.press('Escape');
-  await page.waitForTimeout(450);
+  const readShowcaseSig = () =>
+    page.evaluate(() => {
+      const el = document.querySelector('[data-showcase]');
+      return {
+        layout: el ? el.getAttribute('data-showcase-layout') : null,
+        sections: el
+          ? Array.from(el.querySelectorAll(':scope > [data-showcase-section]')).map((n) =>
+              n.getAttribute('data-showcase-section'),
+            )
+          : [],
+      };
+    });
+
+  const openStyle = async (id) => {
+    await page.locator(`article button[data-cover-id="${id}"]`).click();
+    await page.waitForTimeout(450);
+  };
+  const closeDetail = async () => {
+    await page.keyboard.press('Escape');
+    await page.waitForTimeout(450);
+  };
+
+  await page.goto(`${BASE}/`, { waitUntil: 'networkidle' });
+  await page.waitForTimeout(400);
+
+  const samplePairs = [
+    { a: 'editorial-minimal', b: 'newsprint', same: true },
+    { a: 'neo-brutalism', b: 'memphis', same: true },
+    { a: 'terminal-cli', b: 'bauhaus', same: false },
+  ];
+  const chromeSigs = [];
+  const pairResults = [];
+  for (const sample of samplePairs) {
+    await openStyle(sample.a);
+    const first = { chrome: await readChromeSig(), showcase: await readShowcaseSig() };
+    await closeDetail();
+    await openStyle(sample.b);
+    const second = { chrome: await readChromeSig(), showcase: await readShowcaseSig() };
+    await closeDetail();
+    chromeSigs.push(first.chrome, second.chrome);
+    pairResults.push({ pair: `${sample.a}/${sample.b}`, same: sample.same, first, second });
+  }
+
+  const chromeEqual = chromeSigs.every((sig) => JSON.stringify(sig) === JSON.stringify(chromeSigs[0]));
+  const shellOk =
+    chromeSigs[0].h1 === 1 &&
+    chromeSigs[0].h2 === 5 &&
+    chromeSigs[0].promptH3 === 1 &&
+    chromeSigs[0].promptH4 === 6 &&
+    chromeSigs[0].swatches === 6;
+  const pairOk = pairResults.every(({ same, first, second }) => {
+    const layoutEqual = first.showcase.layout === second.showcase.layout;
+    const sectionsEqual = JSON.stringify(first.showcase.sections) === JSON.stringify(second.showcase.sections);
+    return same ? layoutEqual && sectionsEqual : !layoutEqual && !sectionsEqual;
+  });
+
   check(
-    'D2 任意两款风格的详情页结构完全一致',
-    sigA.h1 === 1 &&
-      sigA.promptH3 === 1 &&
-      sigA.promptH4 === 6 &&
-      sigA.swatches === 6 &&
-      JSON.stringify(sigA) === JSON.stringify(sigB),
-    `A=${JSON.stringify(sigA)} B=${JSON.stringify(sigB)}`,
+    'D2 详情页外壳一致；同原型段落结构一致、跨原型结构不同',
+    chromeEqual && shellOk && pairOk,
+    JSON.stringify({
+      chromeEqual,
+      shellOk,
+      pairs: pairResults.map((r) => ({ pair: r.pair, same: r.same, a: r.first.showcase, b: r.second.showcase })),
+    }),
   );
 
   /* -------------------- F1d URL 参数只用英文 slug -------------------- */
-  /* Esc 关闭详情后 URL 应只剩 ?cat=art：分类必须是 ASCII slug，不得回退成中文分类名 */
+  /* 分类参数必须是 ASCII slug：中文分类名进入 URL 后应被规范化回写 */
+  await page.goto(`${BASE}/?cat=${encodeURIComponent('艺术')}`, { waitUntil: 'networkidle' });
+  await page.waitForTimeout(400);
   const catParam = await page.evaluate(() => ({
     cat: new URLSearchParams(location.search).get('cat'),
     query: location.search,
@@ -350,18 +416,61 @@ async function main() {
     JSON.stringify(catParam),
   );
 
+  /* ---------------- L3/L4 样张内部语义与高度（poster 样本） ---------------- */
+  await page.locator('article button[data-cover-id="bauhaus"]').click();
+  await page.waitForTimeout(500);
+  const sample = await page.evaluate(() => {
+    const showcase = document.querySelector('[data-showcase]');
+    const rect = showcase.getBoundingClientRect();
+    return {
+      headings: showcase.querySelectorAll('h1, h2, h3, h4').length,
+      controls: showcase.querySelectorAll('button, input, select, textarea').length,
+      height: Math.round(rect.height),
+      overflowY: getComputedStyle(showcase).overflowY,
+      isImg: showcase.getAttribute('role') === 'img',
+    };
+  });
+  check(
+    'L3 样张内部无标题标签与交互控件',
+    sample.headings === 0 && sample.controls === 0 && sample.isImg,
+    JSON.stringify(sample),
+  );
+  check(
+    'L4 样张为自然高度且不做内部滚动',
+    sample.height >= 500 && sample.height <= 1600 && sample.overflowY !== 'auto' && sample.overflowY !== 'scroll',
+    JSON.stringify(sample),
+  );
+  await page.keyboard.press('Escape');
+  await page.waitForTimeout(450);
 
-  /* ---------------------------- W3 预览 aria-hidden ---------------------------- */
+
+  /* ---------------------------- W3 缩略图 aria-hidden ---------------------------- */
   const aria = await page.evaluate(() => {
     const cards = Array.from(document.querySelectorAll('article'));
-    return { cards: cards.length, hidden: cards.filter((c) => c.querySelector('button > div[aria-hidden=true]')).length };
+    const thumbs = cards
+      .map((c) => c.querySelector('button > div[aria-hidden=true][data-thumb]'))
+      .filter(Boolean);
+    return {
+      cards: cards.length,
+      hidden: cards.filter((c) => c.querySelector('button > div[aria-hidden=true]')).length,
+      thumbed: thumbs.length,
+      withArchetype: thumbs.filter((n) => n.getAttribute('data-thumb-archetype')).length,
+    };
   });
   /* 只断言「有卡片且全部隐藏」，不绑定具体数量：分类内风格数会随内容扩充变化 */
-  check('W3 所有卡片预览对读屏隐藏', aria.cards > 0 && aria.cards === aria.hidden, JSON.stringify(aria));
+  check(
+    'W3 所有卡片预览对读屏隐藏，且由缩略图根节点承载',
+    aria.cards > 0 &&
+      aria.cards === aria.hidden &&
+      aria.cards === aria.thumbed &&
+      aria.cards === aria.withArchetype,
+    JSON.stringify(aria),
+  );
 
   /* ------------------------- F2b 导出当前筛选结果为合集 ------------------------- */
   await page.locator('.sticky button', { hasText: '全部' }).first().click();
   await page.waitForTimeout(400);
+  await installDownloadSpy();
   await page.getByRole('button', { name: /导出当前 \d+ 条提示词为 Markdown/ }).click();
   await page.waitForTimeout(400);
   const bundle = await page.evaluate(async () => {
@@ -377,6 +486,53 @@ async function main() {
     bundle.sections === TOTAL_STYLES && bundle.hasToc && /^style-prompts-collection-\d{8}\.md$/.test(bundle.name),
     JSON.stringify(bundle),
   );
+
+  /* --------------------- L2/L5 缩略图契约与懒挂载 --------------------- */
+  const thumbSummary = await page.evaluate(() => {
+    const nodes = Array.from(document.querySelectorAll('article [data-thumb]'));
+    const states = nodes.reduce((acc, node) => {
+      const state = node.getAttribute('data-thumb-state') || 'unknown';
+      acc[state] = (acc[state] || 0) + 1;
+      return acc;
+    }, {});
+    return {
+      cards: document.querySelectorAll('article').length,
+      thumbs: nodes.length,
+      states,
+      archetypes: Array.from(new Set(nodes.map((n) => n.getAttribute('data-thumb-archetype')))).sort(),
+    };
+  });
+  check(
+    'L2 每张卡片都有缩略图根节点，且覆盖全部原型',
+    thumbSummary.cards > 0 && thumbSummary.cards === thumbSummary.thumbs && thumbSummary.archetypes.length >= 8,
+    JSON.stringify(thumbSummary),
+  );
+
+  await page.evaluate(() => window.scrollTo(0, 0));
+  await page.waitForTimeout(200);
+  const initialReady = await page.evaluate(
+    () => document.querySelectorAll('[data-thumb-state="ready"]').length,
+  );
+  for (let i = 0; i < 14; i += 1) {
+    await page.evaluate(() => window.scrollBy(0, 640));
+    await page.waitForTimeout(120);
+  }
+  await page.waitForTimeout(500);
+  const lazyState = await page.evaluate(() => ({
+    ready: document.querySelectorAll('[data-thumb-state="ready"]').length,
+    placeholder: document.querySelectorAll('[data-thumb-state="placeholder"]').length,
+    cards: document.querySelectorAll('article').length,
+  }));
+  check(
+    'L5 缩略图懒挂载：首屏按需渲染，滚完全部就绪',
+    initialReady > 0 &&
+      initialReady <= 15 &&
+      lazyState.ready === lazyState.cards &&
+      lazyState.placeholder === 0,
+    JSON.stringify({ initialReady, ...lazyState }),
+  );
+  await page.evaluate(() => window.scrollTo(0, 0));
+  await page.waitForTimeout(300);
 
   /* ------------------------------- F4 定制抽屉 ------------------------------- */
   const setRange = (id, value) =>
@@ -528,21 +684,6 @@ async function main() {
     await page.goto(`${BASE}/`, { waitUntil: 'networkidle' });
     await page.waitForTimeout(450);
   };
-
-  /** 拦截下载：记录 anchor.download 并保留最后一个 Blob（goto 之后必须重新安装） */
-  const installDownloadSpy = () =>
-    page.evaluate(() => {
-      window.__dl = [];
-      window.__blob = null;
-      const origCreate = URL.createObjectURL.bind(URL);
-      URL.createObjectURL = (blob) => {
-        window.__blob = blob;
-        return origCreate(blob);
-      };
-      HTMLAnchorElement.prototype.click = function () {
-        window.__dl.push(this.download);
-      };
-    });
 
   /* ==================== T 外观主题（dark / light） ==================== */
 

@@ -54,14 +54,89 @@ export type CardVariant =
   | 'liquid'
   | 'riso';
 
-/** 预览渲染配置：Preview 组件据此用该风格自身的规则渲染一个 mini hero */
-export interface PreviewConfig {
+/* ------------------------------ 2.0 数据模型 ------------------------------ */
+
+/** 版式原型：决定页面的段落顺序与构图，不随条目变化 */
+export type ArchetypeId =
+  | 'classic'
+  | 'editorial'
+  | 'poster'
+  | 'dashboard'
+  | 'terminal'
+  | 'bento'
+  | 'stage'
+  | 'spec'
+  | 'playground';
+
+/** 段落类型：每个原型的段落顺序由 ARCHETYPES 定义，条目不可覆盖 */
+export type SectionKind =
+  | 'nav'
+  | 'hero'
+  | 'stats'
+  | 'features'
+  | 'cta'
+  | 'footer'
+  | 'masthead'
+  | 'editorialHero'
+  | 'columns'
+  | 'quote'
+  | 'gallery'
+  | 'posterHero'
+  | 'manifest'
+  | 'colorBlocks'
+  | 'appBar'
+  | 'kpi'
+  | 'chart'
+  | 'table'
+  | 'titleBar'
+  | 'terminalOutput'
+  | 'commandList'
+  | 'statusBar'
+  | 'bentoTiles'
+  | 'featureStrip'
+  | 'floatingNav'
+  | 'stageHero'
+  | 'glassCards'
+  | 'statStrip'
+  | 'specHeader'
+  | 'drawing'
+  | 'specTable'
+  | 'annotations'
+  | 'stickerNav'
+  | 'collageHero'
+  | 'stickerGrid';
+
+/** 间距刻度：样张与提示词共用同一组数值 */
+export interface StyleSpacing {
+  /** 区块间距 */
+  section: string;
+  /** 卡片内边距 */
+  card: string;
+  /** 网格间距 */
+  gap: string;
+  /** 间距基准 */
+  unit: 4 | 6 | 8;
+}
+
+/** 字体排印的两个可量化参数 */
+export interface StyleTypeTokens {
+  /** 正文行高 */
+  bodyLineHeight: string;
+  /** 标题字号相对正文的最小倍数 */
+  headingRatio: string;
+}
+
+/**
+ * 视觉令牌：一条风格「长什么样」的唯一真相。
+ * 预览、整页样张、提示词的数值段全部从这里派生。
+ */
+export interface StyleTokens {
   palette: StylePalette;
   /** 标题字体（Google Fonts 已引入的真实字体） */
   headingFont: string;
   /** 正文字体 */
   bodyFont: string;
-  /** 圆角（CSS 值） */
+  /** 圆角（CSS 值，允许四值） */
   radius: string;
   /** 边框宽度（CSS 值） */
   borderWidth: string;
@@ -77,10 +152,51 @@ export interface PreviewConfig {
   cardVariant: CardVariant;
   /** 可选背景图层（CSS background-image，如渐变 / 网格） */
   backgroundImage?: string;
+  spacing: StyleSpacing;
+  type: StyleTypeTokens;
 }
 
-/** 一条风格提示词的完整数据 */
-export interface StyleItem {
+/** 1.x 兼容别名：旧代码里的 PreviewConfig 即 tokens */
+export type PreviewConfig = StyleTokens;
+
+/** 版式参数：同一原型内靠这些参数与 tokens 拉开差异 */
+export interface StyleLayout {
+  archetype: ArchetypeId;
+  density: 'airy' | 'regular' | 'compact';
+  alignment: 'left' | 'center' | 'split';
+  columns: 1 | 2 | 3 | 4 | 6 | 12;
+  heroScale: 'compact' | 'standard' | 'tall' | 'full';
+  ornament: 0 | 1 | 2 | 3;
+  /** 0–10 整数，越大越不对称 */
+  asymmetry: number;
+  media: 'none' | 'panel' | 'chart' | 'terminal' | 'poster' | 'blueprint';
+}
+
+/**
+ * 手写段落：提示词里不能由 tokens 推导的部分。
+ * 字体/色板/间距段保留原文整行，生成器只在前面补一行由 tokens 派生的规范行。
+ */
+export interface StyleProse {
+  /** `# 角色定位` 正文 */
+  role: string;
+  /** `## 设计理念` 正文 */
+  concept: string;
+  /** `## 组件规则` 正文 */
+  components: string;
+  /** `## 反模式禁令` 正文 */
+  bans: string;
+  /** `## 字体方案` 中除「标题 / 正文」两行外的其余行 */
+  typeNotes: string[];
+  /** `## HSL 色板` 原文全部行（保留配色语义与第 9/10 个颜色） */
+  colorNotes: string[];
+  /** `## 间距与圆角` 原文全部行 */
+  spacingNotes: string[];
+  /** colorNotes 中出现、但不在 palette 里的颜色字面量白名单 */
+  extraColors: string[];
+}
+
+/** 一条风格的完整数据（提示词尚未注入） */
+export interface StyleSpec {
   id: string;
   /** 中文名 */
   nameZh: string;
@@ -91,8 +207,13 @@ export interface StyleItem {
   tags: string[];
   /** 一句话摘要（卡片展示） */
   summary: string;
-  /** 预览渲染配置 */
-  preview: PreviewConfig;
+  tokens: StyleTokens;
+  layout: StyleLayout;
+  prose: StyleProse;
+}
+
+/** 一条风格提示词的完整数据（提示词已由 tokens + prose 生成） */
+export interface StyleItem extends StyleSpec {
   /** 完整提示词正文（Markdown 风格纯文本，供复制与详情渲染） */
   prompt: string;
 }

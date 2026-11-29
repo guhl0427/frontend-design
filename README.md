@@ -1,6 +1,8 @@
 # 前端风格提示词画廊
 
-> 35 种前端视觉风格的结构化设计规格书。每种风格都给出可直接粘贴进 AI 编程工具（Claude Code、Cursor、v0 等）的七段式提示词，并配一版纯 CSS 实时预览，让「看起来是什么样」和「怎么写出来的」同时可见。
+> 35 种前端视觉风格的结构化设计规格书。每种风格都给出可直接粘贴进 AI 编程工具（Claude Code、Cursor、v0 等）的七段式提示词，并配一版纯 CSS 整页样张 —— 而且每条风格按自己的气质排版：杂志分栏、海报巨字、仪表盘、终端会话、便当盒、玻璃浮层、技术图纸、拼贴实验，共 9 种版式原型。
+>
+> 提示词的数值段由设计令牌生成，颜色 / 字体 / 间距只有一份真相，不会出现「预览改了、文案没改」。
 
 这是一个纯静态单页应用：无后端、无账号、无追踪，`npm run build` 之后的产物可以放在任何静态托管上。
 
@@ -42,8 +44,10 @@
 
 ## 功能
 
+- **9 种版式原型**：classic / editorial / poster / dashboard / terminal / bento / stage / spec / playground，每条风格映射到最适合自己的原型，并可用密度、对齐、列数、主视觉比例等参数微调
 - **页面级详情**：点击封面进入独立详情页，含边界展示框与整页样张；Esc 或返回回到画廊，并还原滚动位置与焦点
-- **纯 CSS 实时预览**：11 种卡片变体 + 10 种按钮变体，不使用截图，任何屏幕密度下都清晰
+- **整页缩略图**：卡片封面是同一份样张的 1200×560 首屏几何缩放，不是另一套迷你版式；进入视口才挂载
+- **纯 CSS 渲染**：不使用截图，任何屏幕密度下都清晰；缩略图与详情页共用同一组件、同一份令牌
 - **提示词定制**：三档强度滑块、品牌名占位符替换、七段段落开关，生成结果随改随看
 - **收藏与最近浏览**：存 localStorage，不写 URL，分享链接不会被个人偏好污染
 - **风格对比**：最多 3 条并排预览，7 段横向对照，差异一眼可见
@@ -75,9 +79,10 @@ npm run preview -- --host 127.0.0.1
 | `npm run dev` | 开发服务器（HMR） |
 | `npm run build` | `tsc -b` 类型检查 + Vite 生产构建 |
 | `npm run preview` | 预览构建产物 |
-| `npm run verify:data` | 校验 35 条数据完整性：字段齐全、提示词七段结构、色彩对比度 ≥ 4.5:1 |
-| `npm run verify:ui` | 浏览器端断言：详情页结构、深链、导出、收藏、对比、控制台零报错 |
-| `npm run verify` | `verify:data` + `build`，提交前跑这个 |
+| `npm run verify:data` | 校验 35 条数据：tokens / layout / prose 完整性、提示词七段结构、色彩对比度 ≥ 4.5:1 |
+| `npm run verify:prose` | 校验提示词与 tokens、1.x 原文的一致性（数值不漏、文案不丢） |
+| `npm run verify:ui` | 浏览器端断言：整页结构、同原型/跨原型结构签名、缩略图懒挂载、深链、导出、收藏、对比、控制台零报错 |
+| `npm run verify` | `verify:data` + `verify:prose` + `build`，提交前跑这个 |
 
 `verify:ui` 需要 `playwright-core`（已在 devDependencies 中）与一个 Chromium。若本机没有浏览器缓存：
 
@@ -114,24 +119,35 @@ src/
   App.tsx                  画廊 / 详情页二选一的路由与筛选状态
   components/
     StyleDetailPage.tsx    详情页骨架
-    StyleShowcase.tsx      详情页整页样张（6 段结构）
-    stylePrimitives.ts     按钮 / 面板变体原语，Preview 与 Showcase 的唯一来源
-    Preview.tsx            纯 CSS 预览（11 卡片 + 10 按钮变体）
+    StyleCard.tsx          画廊卡片
+    Preview.tsx            216px 迷你 hero（仅定制器与对比弹窗）
+    stylePrimitives.ts     按钮 / 面板变体原语，所有渲染尺度的唯一来源
     Customizer.tsx         提示词定制抽屉
     CompareTray.tsx        对比托盘（上限 3）
     CompareDialog.tsx      对比弹窗（7 段横向对照）
-    StyleCard.tsx          画廊卡片
+  render/
+    StylePage.tsx          样张分派器：按 archetype 选原型
+    context.ts             tokens → CSS 片段
+    registry.ts            原型注册表
+    archetypes/            9 个版式原型（classic / editorial / poster / dashboard /
+                           terminal / bento / stage / spec / playground）
+    thumbnails/            ThumbFrame（画布缩放）+ LazyThumb（懒挂载）
   data/
-    styles.ts              35 条风格数据（提示词正文唯一来源）
-    fonts.ts               字体栈定义
-  hooks/                   useLibrary（收藏/最近）、useCopy、useFocusTrap
+    styles.ts              35 条规格数据（tokens + layout + prose）
+    archetypes.ts          9 个原型的段落顺序与默认参数
+    prompt.ts              composeStylePrompt：tokens + prose → 七段提示词
+    finalize.ts            注入生成好的 prompt
+    fonts.ts               27 个可选字体（与 index.html 一一对应）
+  hooks/                   useLibrary（收藏/最近）、useCopy、useFocusTrap、useTheme
   utils/                   viewState（URL 编解码）、export、promptComposer、promptSections
 docs/
   code-wiki/               面向维护者的 8 篇代码文档
   Git提交规范.md            提交信息格式与钩子说明
 scripts/
-  verify-styles.mjs        数据校验
+  verify-styles.mjs        数据结构校验
+  verify-prose.mjs         提示词一致性校验
   verify-ui.cjs            浏览器断言
+  migrate-2.0.mjs          一次性数据迁移（1.x → tokens/layout/prose）
 ```
 
 ## 维护文档
@@ -172,11 +188,14 @@ Vercel、Netlify、对象存储、Nginx 都只需要上传 `dist/` 目录。构�
 
 ## 新增一种风格
 
-1. 先查同类目现有条目的 `palette` 与 `headingFont`——配色或字体撞车就等于重复条目，不要只看 `id`
-2. 在 `src/data/styles.ts` 追加条目，七段提示词必须含具体 hsl 值、字体名与字重、px 值
-3. `npm run verify:data` 会校验字段完整性与对比度，必须全绿
-4. 同步 `scripts/verify-ui.cjs` 顶部的 `TOTAL_STYLES`（当前 35），否则合集导出断言会失败
-5. 同步 `docs/code-wiki/` 的字段表、props 表与隐性耦合常量表
+1. 先查同类目现有条目的 `tokens.palette`、`headingFont` 与 `layout.archetype`——配色、字体、版式三轴里至少两轴要明显不同，否则就是重复条目
+2. 在 `src/data/styles.ts` 追加条目：`tokens`（视觉）、`layout`（原型 + 参数）、`prose`（手写语义）
+3. `npm run verify:data` 校验字段、原型合法性、对比度；`npm run verify:prose` 校验提示词与 tokens 一致
+4. 同步 `scripts/verify-ui.cjs` 顶部的 `TOTAL_STYLES`（当前 35）
+5. 同步 `docs/code-wiki/` 的字段表、原型表与隐性耦合常量表
+
+> 提示词不要手写：`src/data/prompt.ts` 会用 tokens 生成字体 / 色板 / 间距三段，
+> 你只需要维护 `prose` 里的设计理念、组件规则与反模式禁令。
 
 ## 参与贡献
 
@@ -193,8 +212,10 @@ git config core.hooksPath .githooks
 ## 已知限制
 
 - 隐私模式下 localStorage 写入会静默失败，收藏不生效且没有提示
-- 字体通过 Google Fonts CDN 加载 27 个家族。**中国大陆网络下不可达**，页面会退化为系统默认字体，字体方案的展示效果会明显打折
-- 预览 `<button>` 内嵌块级元素，是浏览器容错下的可用结构，不符合 HTML 内容模型
+- 字体通过 Google Fonts CDN 加载 27 个家族。**中国大陆网络下不可达**，页面会退化为系统默认字体，字体方案的展示效果会明显打折（2.1 计划改为自托管）
+- 卡片封面（整页首屏缩放）与定制器（迷你 hero）是两种尺度，同一风格在四处不是同一张图；这是有意的边界，不是 bug
+- 缩略图为性能计只渲染原型的前 2–3 段，并关闭 `backdrop-filter`
+- 卡片封面的 `<button>` 内仍嵌块级元素（预览根节点），是浏览器容错下的可用结构，不符合 HTML 内容模型
 - 缺少 1200×630 的 `og:image`，社交平台分享无封面图
 - 国风分类仅 1 条、极简 3 条，是刻意避开重复条目的结果
 
