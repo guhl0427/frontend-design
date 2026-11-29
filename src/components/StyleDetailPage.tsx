@@ -11,7 +11,7 @@ import {
   singleFilename,
 } from '@/utils/export';
 import { buildShareLink } from '@/utils/viewState';
-import StyleShowcase from './StyleShowcase';
+import StylePage from '@/render/StylePage';
 
 /** 相邻风格：按数据源顺序取上一款 / 下一款 */
 export interface StyleNeighbor {
@@ -159,16 +159,16 @@ export default function StyleDetailPage({
     return () => window.removeEventListener('keydown', onKeydown);
   }, [onBack]);
 
-  const swatches = useMemo(() => extractSwatches(item.preview.palette), [item]);
+  const swatches = useMemo(() => extractSwatches(item.tokens.palette), [item]);
 
   const specs: Array<{ label: string; value: string }> = [
-    { label: '圆角', value: item.preview.radius },
-    { label: '描边', value: item.preview.borderWidth },
-    { label: '标题字重', value: String(item.preview.titleWeight) },
-    { label: '标题字距', value: item.preview.titleLetterSpacing },
-    { label: '标题大写', value: item.preview.uppercaseTitle ? '是' : '否' },
-    { label: '按钮变体', value: item.preview.buttonVariant },
-    { label: '卡片变体', value: item.preview.cardVariant },
+    { label: '圆角', value: item.tokens.radius },
+    { label: '描边', value: item.tokens.borderWidth },
+    { label: '标题字重', value: String(item.tokens.titleWeight) },
+    { label: '标题字距', value: item.tokens.titleLetterSpacing },
+    { label: '标题大写', value: item.tokens.uppercaseTitle ? '是' : '否' },
+    { label: '按钮变体', value: item.tokens.buttonVariant },
+    { label: '卡片变体', value: item.tokens.cardVariant },
   ];
 
   const indexLabel = String(index).padStart(2, '0');
@@ -249,7 +249,7 @@ export default function StyleDetailPage({
           </figcaption>
           <div data-showcase-frame className="border border-line bg-surface-raised p-2.5 sm:p-3.5">
             <div className="overflow-hidden border border-line-strong/60">
-              <StyleShowcase item={item} />
+              <StylePage spec={item} />
             </div>
           </div>
         </figure>
@@ -320,15 +320,15 @@ export default function StyleDetailPage({
               <div className="flex flex-wrap gap-2">
                 <span
                   className="border border-line px-3 py-1.5 text-[13px] text-ink"
-                  style={{ fontFamily: item.preview.headingFont }}
+                  style={{ fontFamily: item.tokens.headingFont }}
                 >
-                  标题：{item.preview.headingFont.replace(/"/g, '').split(',')[0]}
+                  标题：{item.tokens.headingFont.replace(/"/g, '').split(',')[0]}
                 </span>
                 <span
                   className="border border-line px-3 py-1.5 text-[13px] text-ink"
-                  style={{ fontFamily: item.preview.bodyFont }}
+                  style={{ fontFamily: item.tokens.bodyFont }}
                 >
-                  正文：{item.preview.bodyFont.replace(/"/g, '').split(',')[0]}
+                  正文：{item.tokens.bodyFont.replace(/"/g, '').split(',')[0]}
                 </span>
               </div>
             </section>

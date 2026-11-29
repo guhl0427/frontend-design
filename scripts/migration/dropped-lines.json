@@ -1,0 +1,339 @@
+{
+  "neo-brutalism": [
+    {
+      "line": "- 标题：Archivo Black（仅 400 字重，靠字号差制造层级），全大写，字距 -0.01em",
+      "reason": "结构化「标题 / 正文」行，由 tokens 生成器重写"
+    },
+    {
+      "line": "- 正文：Space Grotesk 400 / 700，行高 1.6",
+      "reason": "结构化「标题 / 正文」行，由 tokens 生成器重写"
+    }
+  ],
+  "glassmorphism": [
+    {
+      "line": "- 标题：Outfit 600，字号差至少 1.5 倍",
+      "reason": "结构化「标题 / 正文」行，由 tokens 生成器重写"
+    },
+    {
+      "line": "- 正文：Outfit 300 / 400，行高 1.7",
+      "reason": "结构化「标题 / 正文」行，由 tokens 生成器重写"
+    }
+  ],
+  "swiss-international": [
+    {
+      "line": "- 标题：Inter Tight 800，字距 -0.03em，落地页主标题不小于 48px",
+      "reason": "结构化「标题 / 正文」行，由 tokens 生成器重写"
+    },
+    {
+      "line": "- 正文：Inter Tight 400，行高 1.6，最大行宽 68ch",
+      "reason": "结构化「标题 / 正文」行，由 tokens 生成器重写"
+    }
+  ],
+  "editorial-minimal": [
+    {
+      "line": "- 标题：Fraunces（衬线）600，落地页主标题不小于 44px",
+      "reason": "结构化「标题 / 正文」行，由 tokens 生成器重写"
+    },
+    {
+      "line": "- 正文：Noto Serif SC 400，行高 1.8，段间距 1em",
+      "reason": "结构化「标题 / 正文」行，由 tokens 生成器重写"
+    }
+  ],
+  "cyberpunk": [
+    {
+      "line": "- 标题：Orbitron 700，全大写，字距 0.08em",
+      "reason": "结构化「标题 / 正文」行，由 tokens 生成器重写"
+    },
+    {
+      "line": "- 正文：Chakra Petch 400 / 600，行高 1.6",
+      "reason": "结构化「标题 / 正文」行，由 tokens 生成器重写"
+    }
+  ],
+  "vaporwave": [
+    {
+      "line": "- 标题：Unbounded 600，全大写，字距 0.06em",
+      "reason": "结构化「标题 / 正文」行，由 tokens 生成器重写"
+    },
+    {
+      "line": "- 正文：Rubik 400 / 500，行高 1.7",
+      "reason": "结构化「标题 / 正文」行，由 tokens 生成器重写"
+    }
+  ],
+  "artdeco": [
+    {
+      "line": "- 标题：Poiret One 400，全大写，字距 0.22em",
+      "reason": "结构化「标题 / 正文」行，由 tokens 生成器重写"
+    },
+    {
+      "line": "- 正文：Cormorant Garamond 400 / 600，行高 1.8",
+      "reason": "结构化「标题 / 正文」行，由 tokens 生成器重写"
+    }
+  ],
+  "terminal-cli": [],
+  "neumorphism": [
+    {
+      "line": "- 标题：Nunito 800，圆润笔画",
+      "reason": "结构化「标题 / 正文」行，由 tokens 生成器重写"
+    },
+    {
+      "line": "- 正文：Nunito 400 / 600，行高 1.7",
+      "reason": "结构化「标题 / 正文」行，由 tokens 生成器重写"
+    }
+  ],
+  "japanese-zen": [
+    {
+      "line": "- 标题：Noto Serif SC 600，字距 0.12em，禁用加粗到 700 以上",
+      "reason": "结构化「标题 / 正文」行，由 tokens 生成器重写"
+    },
+    {
+      "line": "- 正文：Noto Sans SC 400，行高 2.0，段间距 1.5em",
+      "reason": "结构化「标题 / 正文」行，由 tokens 生成器重写"
+    }
+  ],
+  "bento-grid": [
+    {
+      "line": "- 标题：Sora 600，卡片标题不超过 20px",
+      "reason": "结构化「标题 / 正文」行，由 tokens 生成器重写"
+    },
+    {
+      "line": "- 正文：Sora 400，行高 1.6；数字可用 IBM Plex Mono 突出",
+      "reason": "结构化「标题 / 正文」行，由 tokens 生成器重写"
+    }
+  ],
+  "dark-luxury": [
+    {
+      "line": "- 标题：Cormorant Garamond 600，全大写时字距 0.14em，主标题不小于 40px",
+      "reason": "结构化「标题 / 正文」行，由 tokens 生成器重写"
+    },
+    {
+      "line": "- 正文：Jost 400 / 500，行高 1.8",
+      "reason": "结构化「标题 / 正文」行，由 tokens 生成器重写"
+    }
+  ],
+  "y2k": [
+    {
+      "line": "- 标题：Comfortaa 600，圆润连笔感",
+      "reason": "结构化「标题 / 正文」行，由 tokens 生成器重写"
+    },
+    {
+      "line": "- 正文：Rubik 400 / 500，行高 1.6",
+      "reason": "结构化「标题 / 正文」行，由 tokens 生成器重写"
+    }
+  ],
+  "corporate-professional": [
+    {
+      "line": "- 标题：IBM Plex Sans 600，落地页主标题 40～56px",
+      "reason": "结构化「标题 / 正文」行，由 tokens 生成器重写"
+    },
+    {
+      "line": "- 正文：IBM Plex Sans 400，行高 1.65，最大行宽 68ch",
+      "reason": "结构化「标题 / 正文」行，由 tokens 生成器重写"
+    }
+  ],
+  "playful-geometric": [
+    {
+      "line": "- 标题：Fredoka 600，禁用全大写（破坏圆润感）",
+      "reason": "结构化「标题 / 正文」行，由 tokens 生成器重写"
+    },
+    {
+      "line": "- 正文：Nunito 400 / 700，行高 1.7",
+      "reason": "结构化「标题 / 正文」行，由 tokens 生成器重写"
+    }
+  ],
+  "bauhaus": [
+    {
+      "line": "- 标题：Josefin Sans 700，字距 0.02em，强调几何骨架",
+      "reason": "结构化「标题 / 正文」行，由 tokens 生成器重写"
+    },
+    {
+      "line": "- 正文：Jost 400，行高 1.65",
+      "reason": "结构化「标题 / 正文」行，由 tokens 生成器重写"
+    }
+  ],
+  "maximalism": [
+    {
+      "line": "- 标题：Bricolage Grotesque 700，字距 -0.02em，字号可直接拉到 64px 以上",
+      "reason": "结构化「标题 / 正文」行，由 tokens 生成器重写"
+    },
+    {
+      "line": "- 正文：IBM Plex Sans 400 / 600，行高 1.6",
+      "reason": "结构化「标题 / 正文」行，由 tokens 生成器重写"
+    }
+  ],
+  "memphis": [
+    {
+      "line": "- 标题：Righteous 400，字距 0.02em，字母圆润饱满",
+      "reason": "结构化「标题 / 正文」行，由 tokens 生成器重写"
+    },
+    {
+      "line": "- 正文：Space Grotesk 400 / 500，行高 1.6",
+      "reason": "结构化「标题 / 正文」行，由 tokens 生成器重写"
+    }
+  ],
+  "hand-drawn": [
+    {
+      "line": "- 标题：Caveat 600（手写体），字号不小于 28px 保证识别度",
+      "reason": "结构化「标题 / 正文」行，由 tokens 生成器重写"
+    },
+    {
+      "line": "- 正文：Nunito 400 / 600（圆润无衬线），行高 1.7，禁止正文用手写体",
+      "reason": "结构化「标题 / 正文」行，由 tokens 生成器重写"
+    }
+  ],
+  "newsprint": [
+    {
+      "line": "- 标题：Playfair Display 700（高对比衬线），字号 40px 起",
+      "reason": "结构化「标题 / 正文」行，由 tokens 生成器重写"
+    },
+    {
+      "line": "- 正文：IBM Plex Sans 400，行高 1.7，栏宽控制在 60～75 字符",
+      "reason": "结构化「标题 / 正文」行，由 tokens 生成器重写"
+    }
+  ],
+  "aurora-mesh": [
+    {
+      "line": "- 标题：Sora 600，字距 -0.02em，字号 36px 起",
+      "reason": "结构化「标题 / 正文」行，由 tokens 生成器重写"
+    },
+    {
+      "line": "- 正文：Outfit 300 / 400，行高 1.7，浅色文字保证大字号",
+      "reason": "结构化「标题 / 正文」行，由 tokens 生成器重写"
+    }
+  ],
+  "pixel-art": [
+    {
+      "line": "- 标题：Press Start 2P（像素字体），必须全大写，字号不小于 16px",
+      "reason": "结构化「标题 / 正文」行，由 tokens 生成器重写"
+    },
+    {
+      "line": "- 正文：IBM Plex Mono 400，行高 1.6（像素风禁用比例字体）",
+      "reason": "结构化「标题 / 正文」行，由 tokens 生成器重写"
+    }
+  ],
+  "guochao": [
+    {
+      "line": "- 标题：Ma Shan Zheng（毛笔）或 Noto Serif SC 600，字距 0.04em 起",
+      "reason": "结构化「标题 / 正文」行，由 tokens 生成器重写"
+    },
+    {
+      "line": "- 正文：Noto Sans SC 400 / 500，行高 1.8（中文正文需更大行高）",
+      "reason": "结构化「标题 / 正文」行，由 tokens 生成器重写"
+    }
+  ],
+  "data-dashboard": [
+    {
+      "line": "- 标题：Inter Tight 600，字距 -0.01em",
+      "reason": "结构化「标题 / 正文」行，由 tokens 生成器重写"
+    }
+  ],
+  "fluent-2": [
+    {
+      "line": "- 标题：Inter Tight 600，字距 -0.01em，字号阶梯 20 / 24 / 32 / 40px",
+      "reason": "结构化「标题 / 正文」行，由 tokens 生成器重写"
+    },
+    {
+      "line": "- 正文：IBM Plex Sans 400，行高 1.5，最小字号 12px",
+      "reason": "结构化「标题 / 正文」行，由 tokens 生成器重写"
+    }
+  ],
+  "claymorphism": [
+    {
+      "line": "- 标题：Fredoka 700，字距 -0.02em，字号阶梯 20 / 28 / 40px",
+      "reason": "结构化「标题 / 正文」行，由 tokens 生成器重写"
+    },
+    {
+      "line": "- 正文：Nunito 400 / 700，行高 1.65，最小字号 13px",
+      "reason": "结构化「标题 / 正文」行，由 tokens 生成器重写"
+    }
+  ],
+  "frutiger-aero": [
+    {
+      "line": "- 标题：Comfortaa 600，圆润几何，字距 0.01em，字号阶梯 20 / 26 / 36px",
+      "reason": "结构化「标题 / 正文」行，由 tokens 生成器重写"
+    },
+    {
+      "line": "- 正文：Nunito 400 / 700，行高 1.7，最小字号 12px",
+      "reason": "结构化「标题 / 正文」行，由 tokens 生成器重写"
+    }
+  ],
+  "liquid-glass": [
+    {
+      "line": "- 标题：Inter Tight 600，字距 -0.015em，字号阶梯 20 / 28 / 34px",
+      "reason": "结构化「标题 / 正文」行，由 tokens 生成器重写"
+    },
+    {
+      "line": "- 正文：Inter Tight 400，行高 1.5；数字启用 tabular-nums",
+      "reason": "结构化「标题 / 正文」行，由 tokens 生成器重写"
+    }
+  ],
+  "solarpunk": [
+    {
+      "line": "- 标题：Fraunces 600，软衬线带手工笔意，字号阶梯 22 / 30 / 42px",
+      "reason": "结构化「标题 / 正文」行，由 tokens 生成器重写"
+    },
+    {
+      "line": "- 正文：Nunito 400，行高 1.75，最小字号 13px",
+      "reason": "结构化「标题 / 正文」行，由 tokens 生成器重写"
+    }
+  ],
+  "risograph": [
+    {
+      "line": "- 标题：Space Grotesk 700，全大写，字距 0.02em，字号阶梯 22 / 30 / 44px",
+      "reason": "结构化「标题 / 正文」行，由 tokens 生成器重写"
+    },
+    {
+      "line": "- 正文：IBM Plex Mono 400，行高 1.6，字号 12～14px",
+      "reason": "结构化「标题 / 正文」行，由 tokens 生成器重写"
+    }
+  ],
+  "blueprint": [
+    {
+      "line": "- 标题：IBM Plex Mono 600，全大写，字距 0.08em，字号阶梯 18 / 24 / 34px",
+      "reason": "结构化「标题 / 正文」行，由 tokens 生成器重写"
+    },
+    {
+      "line": "- 正文：IBM Plex Sans 400，行高 1.6，最小字号 12px",
+      "reason": "结构化「标题 / 正文」行，由 tokens 生成器重写"
+    }
+  ],
+  "corporate-memphis": [
+    {
+      "line": "- 标题：Jost 600，几何无衬线，字距 -0.01em，字号阶梯 20 / 26 / 36px",
+      "reason": "结构化「标题 / 正文」行，由 tokens 生成器重写"
+    },
+    {
+      "line": "- 正文：Nunito 400，行高 1.7，最小字号 13px",
+      "reason": "结构化「标题 / 正文」行，由 tokens 生成器重写"
+    }
+  ],
+  "m3-expressive": [
+    {
+      "line": "- 标题：Rubik 700，字距 -0.01em，字号阶梯 22 / 30 / 40px（重点区再加 4px）",
+      "reason": "结构化「标题 / 正文」行，由 tokens 生成器重写"
+    },
+    {
+      "line": "- 正文：Rubik 400，行高 1.55，最小字号 12px",
+      "reason": "结构化「标题 / 正文」行，由 tokens 生成器重写"
+    }
+  ],
+  "cassette-futurism": [
+    {
+      "line": "- 标题：Chakra Petch 600，工业方角，字距 0.06em，字号阶梯 18 / 24 / 32px",
+      "reason": "结构化「标题 / 正文」行，由 tokens 生成器重写"
+    },
+    {
+      "line": "- 正文：IBM Plex Sans 400，行高 1.6，最小字号 12px",
+      "reason": "结构化「标题 / 正文」行，由 tokens 生成器重写"
+    }
+  ],
+  "dark-academia": [
+    {
+      "line": "- 标题：Playfair Display 600，字距 0.02em，字号阶梯 20 / 28 / 38px",
+      "reason": "结构化「标题 / 正文」行，由 tokens 生成器重写"
+    },
+    {
+      "line": "- 正文：Noto Serif SC 400，行高 1.75，字号 13～15px（长文可读性优先）",
+      "reason": "结构化「标题 / 正文」行，由 tokens 生成器重写"
+    }
+  ]
+}

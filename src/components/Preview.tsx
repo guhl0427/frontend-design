@@ -1,11 +1,11 @@
 import type { CSSProperties, JSX } from 'react';
-import type { PreviewConfig, StyleItem } from '@/types';
+import type { StyleTokens, StyleItem } from '@/types';
 import { stylePanel, stylePrimaryButton, styleSecondaryButton } from './stylePrimitives';
 
 interface PreviewProps {
   item: StyleItem;
   /** 定制器传入的覆盖配置；缺省时使用该风格自带的预览配置 */
-  preview?: PreviewConfig;
+  preview?: StyleTokens;
   /** 定制器按信息密度推导的容器内边距 */
   padding?: string;
   /** 是否使用不对称的迷你卡片错位（由布局实验度推导） */
@@ -22,7 +22,7 @@ const MINI_CARD_LAYOUT: CSSProperties = { padding: '8px 10px', minWidth: 0, flex
  * 预览为纯装饰性内容，对辅助技术隐藏（交互入口由外层按钮的 aria-label 承载）。
  */
 export default function Preview({ item, preview, padding, asymmetric = false }: PreviewProps): JSX.Element {
-  const cfg = preview ?? item.preview;
+  const cfg = preview ?? item.tokens;
   const p = cfg.palette;
   const radius = cfg.radius;
   const borderWidth = cfg.borderWidth === '0px' ? '1px' : cfg.borderWidth;

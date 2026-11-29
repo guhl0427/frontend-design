@@ -98,7 +98,7 @@ function designSectionBody(sections: PromptSection[], title: string): string {
  */
 export function buildDesignMd(item: StyleItem): string {
   const sections = splitPrompt(item.prompt);
-  const p = item.preview.palette;
+  const p = item.tokens.palette;
 
   return [
     `# ${item.nameZh}（${item.nameEn}）`,
@@ -123,15 +123,15 @@ export function buildDesignMd(item: StyleItem): string {
     `| shadow | ${p.shadowColor} | 阴影 / 发光 |`,
     '',
     '## Typography',
-    `- 标题字体：\`${item.preview.headingFont}\`，字重 ${item.preview.titleWeight}，字距 \`${item.preview.titleLetterSpacing}\``,
-    `- 正文字体：\`${item.preview.bodyFont}\``,
-    `- 标题全大写：${item.preview.uppercaseTitle ? '是' : '否'}`,
+    `- 标题字体：\`${item.tokens.headingFont}\`，字重 ${item.tokens.titleWeight}，字距 \`${item.tokens.titleLetterSpacing}\``,
+    `- 正文字体：\`${item.tokens.bodyFont}\``,
+    `- 标题全大写：${item.tokens.uppercaseTitle ? '是' : '否'}`,
     '',
     '## Shape & Depth',
-    `- 圆角：\`${item.preview.radius}\``,
-    `- 边框宽度：\`${item.preview.borderWidth}\``,
-    `- 阴影：\`${item.preview.shadow}\``,
-    `- 卡片变体：\`${item.preview.cardVariant}\` · 按钮变体：\`${item.preview.buttonVariant}\``,
+    `- 圆角：\`${item.tokens.radius}\``,
+    `- 边框宽度：\`${item.tokens.borderWidth}\``,
+    `- 阴影：\`${item.tokens.shadow}\``,
+    `- 卡片变体：\`${item.tokens.cardVariant}\` · 按钮变体：\`${item.tokens.buttonVariant}\``,
     '',
     '## Components',
     designSectionBody(sections, '组件规则'),
